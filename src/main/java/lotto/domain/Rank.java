@@ -27,10 +27,6 @@ public enum Rank {
         return this.prize;
     }
 
-    public Integer getMatchCount() {
-        return this.matchCount;
-    }
-
     public String getMessage() {
         return message;
     }

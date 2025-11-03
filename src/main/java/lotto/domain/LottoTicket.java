@@ -1,11 +1,11 @@
 package lotto.domain;
 
 import camp.nextstep.edu.missionutils.Randoms;
-import lotto.exception.ErrorCode;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+import lotto.exception.ErrorCode;
 
 public class LottoTicket {
 
@@ -39,26 +39,21 @@ public class LottoTicket {
         }
     }
 
-    public Integer getRowNumber() {
-        return rowNumber;
-    }
-
     public List<Lotto> getLottoRows() {
         return new ArrayList<>(this.lottoRows);
     }
 
     public Map<Rank, Integer> calculateStatistics(WinningNumber winningNumber) {
-        NumberMatcher numberMatcher = new NumberMatcher(); // Matcher는 상태가 없으므로 여기서 생성
+        NumberMatcher numberMatcher = new NumberMatcher();
         Map<Rank, Integer> statistics = initializeStatisticsMap();
 
-        for (Lotto lotto : this.lottoRows) { // 자기 자신의 로또 목록을 순회
+        for (Lotto lotto : this.lottoRows) {
             Rank rank = numberMatcher.match(lotto, winningNumber);
             statistics.put(rank, statistics.get(rank) + 1);
         }
         return statistics;
     }
 
-    // 통계 Map을 초기화하는 로직 분리
     private Map<Rank, Integer> initializeStatisticsMap() {
         Map<Rank, Integer> statistics = new HashMap<>();
         for (Rank rank : Rank.values()) {
