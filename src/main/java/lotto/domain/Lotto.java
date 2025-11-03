@@ -1,7 +1,6 @@
-package lotto;
+package lotto.domain;
 
-import camp.nextstep.edu.missionutils.Randoms;
-import exception.ErrorCode;
+import lotto.exception.ErrorCode;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -10,7 +9,6 @@ public class Lotto {
     private final List<Integer> numbers;
 
     public Lotto(List<Integer> numbers) {
-        filterZeroOrNegativeNumber(numbers);
         validate(numbers);
         this.numbers = sortNumbers(numbers);
     }
@@ -24,15 +22,15 @@ public class Lotto {
     }
 
     private void validate(List<Integer> numbers) {
-        filterZeroOrNegativeNumber(numbers);
-        filterSizeOfNumber(numbers);
+        validateZeroOrNegativeNumber(numbers);
+        validateSizeOfNumber(numbers);
         validateDuplicatedNumber(numbers);
         validateOverRange(numbers);
     }
 
     private void validateOverRange(List<Integer> numbers) {
-        for(Integer number : numbers){
-            if(number > 45){
+        for (Integer number : numbers) {
+            if (number > 45) {
                 throw ErrorCode.OVER_NUMBER_RANGE.toException();
             }
         }
@@ -46,14 +44,14 @@ public class Lotto {
         }
     }
 
-    private void filterSizeOfNumber(List<Integer> numbers) {
+    private void validateSizeOfNumber(List<Integer> numbers) {
         if (numbers.size() != 6) {
             throw ErrorCode.WRONG_BALL_SIZE.toException();
         }
     }
 
     // TODO: 추가 기능 구현
-    private void filterZeroOrNegativeNumber(List<Integer> numbers) {
+    private void validateZeroOrNegativeNumber(List<Integer> numbers) {
         for (Integer num : numbers) {
             if (num <= 0) {
                 throw ErrorCode.ZERO_OR_NEGATIVE_NUMBER.toException();
@@ -61,4 +59,8 @@ public class Lotto {
         }
     }
 
+    @Override
+    public String toString() {
+        return getNumbers().toString();
+    }
 }
