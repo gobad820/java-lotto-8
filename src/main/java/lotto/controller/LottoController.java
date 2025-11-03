@@ -1,10 +1,8 @@
 package lotto.controller;
 
 import java.util.ArrayList;
-import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
-import lotto.domain.Lotto;
 import lotto.domain.LottoMachine;
 import lotto.domain.LottoResult;
 import lotto.domain.LottoTicket;
@@ -18,7 +16,7 @@ import lotto.view.OutputView;
 public class LottoController {
 
     public void run() {
-        Money money = new Money(InputView.readPurchaseAmount());
+        Money money = createMoney();
 
         LottoTicket ticket = buyLottoTicket(money);
         OutputView.printUserLottoList(ticket.getLottoRows());
@@ -26,29 +24,17 @@ public class LottoController {
         WinningNumber winningNumber = creatWinningNumber();
 
         NumberMatcher numberMatcher = new NumberMatcher();
-        Map<Rank, Integer> ranks = matchRank(ticket, numberMatcher, winningNumber);
 
-        LottoResult lottoResult = new LottoResult(ranks, purchaseAmount);
-        printWinningResult(ranks, money.getAmount());
+        Map<Rank, Integer> ranks = ticket.calculateStatistics(winningNumber);
+
+        LottoResult lottoResult = new LottoResult(ranks, money.getAmount());
+        printWinningResult(lottoResult);
     }
 
-    private static void printWinningResult(Map<Rank, Integer> ranks, Integer purchaseAmount) {
-        OutputView.printWinningList(ranks);
-        OutputView.printPrizes(lottoResult.calculateProfit());
+    private static Money createMoney() {
+        return new Money(InputView.readPurchaseAmount());
     }
 
-    private static Map<Rank, Integer> matchRank(
-        LottoTicket ticket, NumberMatcher numberMatcher, WinningNumber winningNumber) {
-        Map<Rank, Integer> statistics = new HashMap<>();
-        for (Rank rank : Rank.values()) {
-            statistics.put(rank, 0);
-        }
-        for (Lotto lotto : ticket.getLottoRows()) {
-            Rank rank = numberMatcher.match(lotto, winningNumber);
-            statistics.put(rank, statistics.get(rank) + 1);
-        }
-        return statistics;
-    }
 
     private static LottoTicket buyLottoTicket(Money money) {
         LottoMachine lottoMachine = new LottoMachine();
@@ -61,4 +47,8 @@ public class LottoController {
         return new WinningNumber(winningNumbers);
     }
 
+    private static void printWinningResult(LottoResult lottoResult) {
+        OutputView.printWinningList(lottoResult.getStatistics());
+        OutputView.printPrizes(lottoResult.calculateProfit());
+    }
 }
